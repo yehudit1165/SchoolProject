@@ -22,8 +22,8 @@ public static class Initialization
     }
     private static void createStudents()
     {
-        s_dal.Student.Create(new Student(111111111, "David", 1, null));
-        s_dal.Student.Create(new Student(222222222, "Moshe", 2, 95));
+        s_dal.Student.Create(new Student(111111111,1, "David", 1, null));
+        s_dal.Student.Create(new Student(222222222,2, "Moshe", 2, 95));
     }
     private static void createQuestions()
     {
@@ -44,8 +44,8 @@ public static class Initialization
     }
     private static void createStudentQuestions()
     {
-        s_dal.StudentQuestion.Create(new StudentQuestion(0, 111111111, 1, 1, 1));
-        s_dal.StudentQuestion.Create(new StudentQuestion(0, 111111111, 1, 2, 3));
-        s_dal.StudentQuestion.Create(new StudentQuestion(0, 222222222, 2, 3, 5));
+        s_dal.StudentQuestion.Create(new StudentQuestion(0, 1, 1, 1, 1));
+        s_dal.StudentQuestion.Create(new StudentQuestion(0, 1, 1, 2, 3));
+        s_dal.StudentQuestion.Create(new StudentQuestion(0, 2, 2, 3, 5));
     }
 }

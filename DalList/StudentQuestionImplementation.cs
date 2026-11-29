@@ -12,14 +12,14 @@ internal class StudentQuestionImplementation: IStudentQuestion
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Create");
+            "Starting Create in studentQuestion");
         int id = DataSource.Config.NextStudentQuestionId;
         StudentQuestion newItem = item with { Id = id };
         DataSource.StudentQuestions.Add(newItem);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Create");
+        "Ending Create in studentQuestion");
         return id;
     }
     public StudentQuestion? Read(int id)
@@ -28,44 +28,47 @@ internal class StudentQuestionImplementation: IStudentQuestion
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Read");
+            "Starting Read in studentQuestion");
 
-        foreach (StudentQuestion? studentQuestion in DataSource.StudentQuestions)
-        {
-            if (studentQuestion != null && studentQuestion.Id == id)
-            {
-                LogManager.WriteToLog(
-                     method.DeclaringType!.FullName!,
-                     method.Name,
-                "Ending Read");
-                return studentQuestion;
-            }
-        }
+        StudentQuestion? studentQuestion = DataSource.StudentQuestions
+           .FirstOrDefault(studentQuestion =>
+               studentQuestion != null && studentQuestion.Id == id);
+
         LogManager.WriteToLog(
                 method.DeclaringType!.FullName!,
                 method.Name,
-                "Ending Read");
-        return null;
+                "Ending Read in studentQuestion");
+        return studentQuestion;
     }
-    public List<StudentQuestion> ReadAll()
+    public StudentQuestion? Read(Func<StudentQuestion, bool> filter)
+    {
+        MethodBase method = MethodBase.GetCurrentMethod()!;
+        LogManager.WriteToLog(method.DeclaringType!.FullName!, method.Name, "Starting Read in studentQuestion with condition");
+
+        StudentQuestion? studentQuestion = DataSource.StudentQuestions
+            .FirstOrDefault(studentQuestion => studentQuestion != null && filter(studentQuestion));
+
+        LogManager.WriteToLog(method.DeclaringType!.FullName!, method.Name, "Ending Read in studentQuestion with condition");
+        return studentQuestion;
+    }
+
+    public List<StudentQuestion?> ReadAll(Func<StudentQuestion, bool>? filter = null)
     {
         MethodBase method = MethodBase.GetCurrentMethod()!;
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting ReadAll");
-        List<StudentQuestion> studentQuestions = new List<StudentQuestion>();
-        foreach (StudentQuestion? studentQuestion in DataSource.StudentQuestions)
-        {
-            if (studentQuestion != null)
-            {
-                studentQuestions.Add(studentQuestion);
-            }
-        }
+            "Starting ReadAll in studentQuestion");
+
+        List<StudentQuestion?> studentQuestions = DataSource.StudentQuestions
+        .Where(studentQuestion => filter == null ||
+            (studentQuestion != null && filter(studentQuestion)))
+        .ToList();
+
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending ReadAll");
+        "Ending ReadAll in studentQuestion");
         return studentQuestions;
     }
 
@@ -75,19 +78,23 @@ internal class StudentQuestionImplementation: IStudentQuestion
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Update");
-        int index = DataSource.StudentQuestions.FindIndex(
-            studentQuestion => studentQuestion != null && studentQuestion.Id == item.Id);
-        if (index == -1)
+            "Starting Update in studentQuestion");
+
+        StudentQuestion? studentQuestion = DataSource.StudentQuestions
+            .FirstOrDefault(studentQuestion =>
+                studentQuestion != null && studentQuestion.Id == item.Id);
+
+        if (studentQuestion == null)
         {
             throw new MyException("StudentQuestion with this ID does not exist");
         }
-        DataSource.StudentQuestions.RemoveAt(index);
+
+        DataSource.StudentQuestions.Remove(studentQuestion);
         DataSource.StudentQuestions.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Update");
+        "Ending Update in studentQuestion");
     }
     public void Delete(int id)
     {
@@ -95,18 +102,22 @@ internal class StudentQuestionImplementation: IStudentQuestion
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Delete");
-        int index = DataSource.StudentQuestions.FindIndex(
-            studentQuestion => studentQuestion != null && studentQuestion.Id == id);
-        if (index == -1)
+            "Starting Delete in studentQuestion");
+
+        StudentQuestion? studentQuestion = DataSource.StudentQuestions
+           .FirstOrDefault(studentQuestion =>
+               studentQuestion != null && studentQuestion.Id == id);
+
+        if (studentQuestion == null)
         {
             throw new MyException("StudentQuestion with this ID does not exist");
         }
-        DataSource.StudentQuestions.RemoveAt(index);
+
+        DataSource.StudentQuestions.Remove(studentQuestion);
         LogManager.WriteToLog(
        method.DeclaringType!.FullName!,
        method.Name,
-       "Ending Delete");
+       "Ending Delete in studentQuestion");
     }
 
 }

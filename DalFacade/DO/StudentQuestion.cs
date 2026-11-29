@@ -9,7 +9,7 @@ namespace DO
     public record StudentQuestion    /// ישות המייצגת שאלה לנבחן
     (
         int Id,           ///מספר מזהה ייחודי
-        int StudentId,   ///מזהה תלמיד
+        int StudentExamId,   ///מזהה מבחן של תלמיד
         int ExamId,     ///מזהה בחינה
         int QuestionId,   ///מזהה שאלה
         int? SelectedAnswerId    /// Nullable   מזהה תשובה שנבחרה

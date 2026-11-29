@@ -13,19 +13,21 @@ internal class StudentImplementation : IStudent
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Create");
-        foreach (Student? student in DataSource.Students)
+            "Starting Create in student");
+
+        Student? student = DataSource.Students
+        .FirstOrDefault(student => student != null && student.Id == item.Id);
+
+        if (student != null)
         {
-            if (student != null && student.Id == item.Id)
-            {
-                throw new MyException("Student already exists");
-            }
+            throw new MyException("Student already exists");
         }
+
         DataSource.Students.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Create");
+        "Ending Create in student");
         return item.Id;
     }
     public Student? Read(int id)
@@ -34,43 +36,46 @@ internal class StudentImplementation : IStudent
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Read");
-        foreach (Student? student in DataSource.Students)
-        {
-            if (student != null && student.Id == id)
-            {
-                LogManager.WriteToLog(
-                method.DeclaringType!.FullName!,
-                method.Name,
-                "Ending Read");
-                return student;
-            }
-        }
+            "Starting Read in student");
+
+        Student? student = DataSource.Students
+           .FirstOrDefault(student => student != null && student.Id == id);
+
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Read");
-        return null;
+        "Ending Read in student");
+        return student;
     }
-    public List<Student> ReadAll()
+    public Student? Read(Func<Student, bool> filter)
+    {
+        MethodBase method = MethodBase.GetCurrentMethod()!;
+        LogManager.WriteToLog(method.DeclaringType!.FullName!, method.Name, "Starting Read in student with condition");
+
+        Student? student = DataSource.Students
+            .FirstOrDefault(student => student != null && filter(student));
+
+        LogManager.WriteToLog(method.DeclaringType!.FullName!, method.Name, "Ending Read in student with condition");
+        return student;
+    }
+
+    public List<Student?> ReadAll(Func<Student, bool>? filter = null)
     {
         MethodBase method = MethodBase.GetCurrentMethod()!;
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting ReadAll");
-        List<Student> students = new List<Student>();
-        foreach (Student? student in DataSource.Students)
-        {
-            if (student != null)
-            {
-                students.Add(student);
-            }
-        }
+            "Starting ReadAll in student");
+
+        List<Student?> students = DataSource.Students
+        .Where(student => filter == null ||
+            (student != null && filter(student)))
+        .ToList();
+
         LogManager.WriteToLog(
        method.DeclaringType!.FullName!,
        method.Name,
-       "Ending ReadAll");
+       "Ending ReadAll in student");
         return students;
     }
 
@@ -80,19 +85,22 @@ internal class StudentImplementation : IStudent
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Update");
-        int index = DataSource.Students.FindIndex(
-            student => student != null && student.Id == item.Id);
-        if (index == -1)
+            "Starting Update in student");
+
+        Student? student = DataSource.Students
+           .FirstOrDefault(student => student != null && student.Id == item.Id);
+
+        if (student == null)
         {
             throw new MyException("Student with this ID does not exist");
         }
-        DataSource.Students.RemoveAt(index);
+
+        DataSource.Students.Remove(student);
         DataSource.Students.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Update");
+        "Ending Update in student");
     }
     public void Delete(int id)
     {
@@ -100,18 +108,21 @@ internal class StudentImplementation : IStudent
         LogManager.WriteToLog(
             method.DeclaringType!.FullName!,
             method.Name,
-            "Starting Delete");
-        int index = DataSource.Students.FindIndex(
-            student => student != null && student.Id == id);
+            "Starting Delete in student");
 
-        if (index == -1)
+        Student? student = DataSource.Students
+            .FirstOrDefault(student => student != null && student.Id == id);
+
+        if (student == null)
+        {
             throw new MyException("Student with this ID does not exist");
+        }
 
-        DataSource.Students.RemoveAt(index);
+        DataSource.Students.Remove(student);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
-        "Ending Delete");
+        "Ending Delete in student");
     }
 
 }
