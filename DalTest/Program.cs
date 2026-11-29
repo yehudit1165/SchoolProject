@@ -133,6 +133,8 @@ namespace DalTest
         {
             int id = GetIntInput(isUpdate ? "Enter student ID to update:" : "Enter student ID:");
 
+            int studentExamId = GetIntInput("Enter additional student ID:");
+
             Console.WriteLine("Enter student name:");
             string name = Console.ReadLine()!;
 
@@ -144,7 +146,7 @@ namespace DalTest
                 ? null
                 : int.Parse(input);
 
-            return new Student(id, name, examId, grade);
+            return new Student(id, studentExamId, name, examId, grade);
         }
         private static Question GetQuestion(bool isUpdate)
         {
