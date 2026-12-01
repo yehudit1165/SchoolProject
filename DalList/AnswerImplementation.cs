@@ -14,7 +14,7 @@ internal class AnswerImplementation : IAnswer
             method.Name,
             "Starting Create in answer");
         int id = DataSource.Config.NextAnswerId;
-        Answer newItem = item with { Id = id };
+        Answer newItem = item with { Id = id }; 
         DataSource.Answers.Add(newItem);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
@@ -86,13 +86,7 @@ internal class AnswerImplementation : IAnswer
             method.DeclaringType!.FullName!,
             method.Name,
             "Starting Update in answer");
-        Answer? answer = DataSource.Answers
-            .FirstOrDefault(answer => answer != null && answer.Id == item.Id);
-        if (answer == null)
-        {
-            throw new MyException("Answer whis this ID does not exist");
-        }
-        DataSource.Answers.Remove(answer);
+        Delete(item.Id);
         DataSource.Answers.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,

@@ -1,7 +1,7 @@
 ﻿using DalApi;
 using DO;
 using System.Reflection;
-using Tools;
+using Tools; 
 namespace Dal;
 
 internal class QuestionImplementation : IQuestion
@@ -77,15 +77,7 @@ internal class QuestionImplementation : IQuestion
             method.DeclaringType!.FullName!,
             method.Name,
             "Starting Update in question");
-
-        Question? question = DataSource.Questions
-            .FirstOrDefault(question => question != null && question.Id == item.Id);
-
-        if (question == null)
-        {
-            throw new MyException("Question with this ID does not exist");
-        }
-        DataSource.Questions.Remove(question);
+        Delete(item.Id);
         DataSource.Questions.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,

@@ -76,15 +76,7 @@ internal class ExamImplementation : DalApi.IExam
             method.DeclaringType!.FullName!,
             method.Name,
             "Starting Update in exam");
-
-        Exam? exam = DataSource.Exams
-            .FirstOrDefault(exam => exam != null && exam.Id == item.Id);
-
-        if (exam == null)
-        {
-            throw new MyException("Exam with this ID does not exist");
-        }
-        DataSource.Exams.Remove(exam);
+        Delete(item.Id);
         DataSource.Exams.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,

@@ -80,16 +80,7 @@ internal class StudentQuestionImplementation: IStudentQuestion
             method.Name,
             "Starting Update in studentQuestion");
 
-        StudentQuestion? studentQuestion = DataSource.StudentQuestions
-            .FirstOrDefault(studentQuestion =>
-                studentQuestion != null && studentQuestion.Id == item.Id);
-
-        if (studentQuestion == null)
-        {
-            throw new MyException("StudentQuestion with this ID does not exist");
-        }
-
-        DataSource.StudentQuestions.Remove(studentQuestion);
+        Delete(item.Id);
         DataSource.StudentQuestions.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,

@@ -7,6 +7,10 @@ namespace Dal;
 
 internal class StudentImplementation : IStudent
 {
+    public int GetStudentExamId(int id, int examId)
+    {
+        return int.Parse($"{id}{examId}");
+    }
     public int Create(Student item)
     {
         MethodBase method = MethodBase.GetCurrentMethod()!;
@@ -22,8 +26,8 @@ internal class StudentImplementation : IStudent
         {
             throw new MyException("Student already exists");
         }
-
-        DataSource.Students.Add(item);
+        Student newStudent = item with { StudentExamId=GetStudentExamId(item.Id, item.ExamId)};
+        DataSource.Students.Add(newStudent);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
         method.Name,
@@ -87,15 +91,7 @@ internal class StudentImplementation : IStudent
             method.Name,
             "Starting Update in student");
 
-        Student? student = DataSource.Students
-           .FirstOrDefault(student => student != null && student.Id == item.Id);
-
-        if (student == null)
-        {
-            throw new MyException("Student with this ID does not exist");
-        }
-
-        DataSource.Students.Remove(student);
+        Delete(item.Id);
         DataSource.Students.Add(item);
         LogManager.WriteToLog(
         method.DeclaringType!.FullName!,
