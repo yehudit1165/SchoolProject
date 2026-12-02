@@ -8,7 +8,11 @@ namespace BO
 {
     public class StudentQuestion
     {
-        public int QuestionId;
-        public int AnswerId;
+        public int QuestionId { get; init; }    ///מזהה שאלה
+        public int AnswerId { get; init; }       ///מזהה תשובה
+        public override string ToString()
+        {
+            return this.ToStringProperty();
+        }
     }
 }

@@ -10,10 +10,14 @@ namespace BO
 {
     public class Question
     {
-        public int Id;  ///מספר מזהה ייחודי
-        public Subject QuestionText;  ///נושא השאלה
-        public string CorrectAnswer;    ///תוכן השאלה
-        public int ExamId;   ///מזהה תשובה נכונה
-        public List<Answer> AnswersForQuestion;    ///רשימת שאלות
+        public int Id { get; init; }  ///מספר מזהה ייחודי
+        public Subject QuestionText { get; set; }  ///נושא השאלה
+        public string CorrectAnswer { get; set; } = string.Empty;    ///תוכן התשובה הנכונה
+        public int ExamId { get; set; }   ///מזהה תשובה נכונה
+        public List<Answer> AnswersForQuestion { get; set; } = new List<Answer>();    ///רשימת שאלות
+        public override string ToString()
+        {
+            return this.ToStringProperty();
+        }
     }
 }

@@ -8,9 +8,13 @@ namespace BO
 {
     public class Exam
     {
-        public int Id;  ///מספר מזהה ייחודי
-        public Subject Subject;   ///נושא המבחן
-        public DateTime ExamDate;    ///תאריך הבחינה
-        public int QuestionsCount;     ///מספר השאלות במבחן
+        public int Id { get; init; }  ///מספר מזהה ייחודי
+        public Subject Subject { get; set; }   ///נושא המבחן
+        public DateTime ExamDate { get; set; }    ///תאריך הבחינה
+        public int QuestionsCount { get; set; }     ///מספר השאלות במבחן
+        public override string ToString()
+        {
+            return this.ToStringProperty();
+        }
     }
 }
