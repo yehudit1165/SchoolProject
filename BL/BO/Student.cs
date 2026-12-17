@@ -8,11 +8,15 @@ namespace BO
 {
     public class Student
     {
-        public int Id;  ///תעודת זהות
-        public int StudentExamId;   /// מזהה בחינה של התלמיד
-        public string Name;   ///שם התלמיד
-        public int ExamId;    ///מזהה בחינה
-        public int? Grade;    ///Nullable  ציון
-        public List<StudentQuestion> QuestionForStudent;    ///רשימת שאלות
+        public int Id { get; init; }  ///תעודת זהות
+        public int StudentExamId { get; init; }   /// מזהה בחינה של התלמיד
+        public string Name { get; set; } = string.Empty;   ///שם התלמיד
+        public int ExamId { get; set; }    ///מזהה בחינה
+        public int? Grade { get; set; }    ///Nullable  ציון
+        public List<StudentQuestion> QuestionForStudent { get; set; } = new List<StudentQuestion>();    ///רשימת שאלות
+        public override string ToString()
+        {
+            return this.ToStringProperty();
+        }
     }
 }
