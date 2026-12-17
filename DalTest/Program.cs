@@ -8,13 +8,11 @@ namespace DalTest
 {
     internal class Program
     {
-        static IDal s_dal = new Dal.DalList();
+        static IDal s_dal = Factory.Get;
         static void Main(string[] args)
         {
-            Initialization.Initialize(s_dal);
+            Initialization.Initialize();
             string selection = "start";
-
-            Console.ReadLine(); 
             while (selection != "0")
             {
                 PrintMainMenu();
@@ -135,6 +133,8 @@ namespace DalTest
         {
             int id = GetIntInput(isUpdate ? "Enter student ID to update:" : "Enter student ID:");
 
+            int studentExamId = GetIntInput("Enter additional student ID:");
+
             Console.WriteLine("Enter student name:");
             string name = Console.ReadLine()!;
 
@@ -146,7 +146,7 @@ namespace DalTest
                 ? null
                 : int.Parse(input);
 
-            return new Student(id, name, examId, grade);
+            return new Student(id, studentExamId, name, examId, grade);
         }
         private static Question GetQuestion(bool isUpdate)
         {

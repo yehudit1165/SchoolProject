@@ -12,7 +12,8 @@ namespace DalApi
         {
             int Create(T item); //יוצר אובייקט ישות חדש 
             T? Read(int id); //קורא אובייקט ישות לפי המזהה שלו 
-            List<T> ReadAll(); //קורא את כל האובייקטים של הישות
+            T? Read(Func<T, bool> filter);//קורא אובייקט ישות לפי תנאי מסוים
+            List<T?> ReadAll(Func<T, bool>? filter = null); //קורא את כל האובייקטים של הישות
             void Update(T item); //מעדכן את אובייקט בישות
             void Delete(int id); //מוחק את האובייקט לפי המזהה שלו
 
