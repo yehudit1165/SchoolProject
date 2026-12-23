@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <NextAnswerId>1</NextAnswerId>
+  <NextExamId>6</NextExamId>
+  <NextQuestionId>1</NextQuestionId>
+  <NextStudentQuestionId>1</NextStudentQuestionId>
+  <NextStudentExamId>1</NextStudentExamId>
+</config>
