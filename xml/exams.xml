@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfExam xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Exam>
+    <Id>2</Id>
+    <Subject>Math</Subject>
+    <ExamDate>2026-12-28T18:32:03.0659323+02:00</ExamDate>
+    <QuestionsCount>2</QuestionsCount>
+  </Exam>
+  <Exam>
+    <Id>4</Id>
+    <Subject>Math</Subject>
+    <ExamDate>2026-12-28T18:34:34.7051652+02:00</ExamDate>
+    <QuestionsCount>2</QuestionsCount>
+  </Exam>
+  <Exam>
+    <Id>5</Id>
+    <Subject>CSharp</Subject>
+    <ExamDate>2027-01-02T18:34:34.7800415+02:00</ExamDate>
+    <QuestionsCount>1</QuestionsCount>
+  </Exam>
+</ArrayOfExam>

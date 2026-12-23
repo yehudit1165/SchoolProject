@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfStudent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Student>
+    <Id>111111111</Id>
+    <StudentExamId>1111111111</StudentExamId>
+    <Name>David</Name>
+    <ExamId>1</ExamId>
+    <Grade xsi:nil="true" />
+  </Student>
+</ArrayOfStudent>

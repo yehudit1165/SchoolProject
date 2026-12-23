@@ -11,7 +11,13 @@ namespace DalTest
         static IDal s_dal = Factory.Get;
         static void Main(string[] args)
         {
-            Initialization.Initialize();
+            Console.WriteLine("Do you want to initialize the data? (y/n)");
+            string? answer = Console.ReadLine();
+
+            if (answer?.ToLower() == "y")
+            {
+                Initialization.Initialize();
+            }
             string selection = "start";
             while (selection != "0")
             {

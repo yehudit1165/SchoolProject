@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.9.12009.208
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37411.7 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalTest", "DalTest\DalTest.csproj", "{386D61EB-F5F9-4381-BB9B-EB0C37F6B920}"
 EndProject
@@ -13,12 +13,20 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tools", "Tools\Tools.csproj
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "xml", "xml", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
+		xml\answers.xml = xml\answers.xml
 		xml\dal-config.xml = xml\dal-config.xml
+		xml\data-config.xml = xml\data-config.xml
+		xml\exams.xml = xml\exams.xml
+		xml\questions.xml = xml\questions.xml
+		xml\studentQuestions.xml = xml\studentQuestions.xml
+		xml\students.xml = xml\students.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL", "BL\BL.csproj", "{3368713C-1CF5-4B4A-AC1F-E9F57267BE5E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlTest", "BlTest\BlTest.csproj", "{62FE67F7-47B5-4865-ACDF-CAE93994A917}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalXml", "DalXml\DalXml.csproj", "{9F794DE5-1C5D-4E65-81F8-F669DA147AE5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -50,6 +58,10 @@ Global
 		{62FE67F7-47B5-4865-ACDF-CAE93994A917}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62FE67F7-47B5-4865-ACDF-CAE93994A917}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{62FE67F7-47B5-4865-ACDF-CAE93994A917}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F794DE5-1C5D-4E65-81F8-F669DA147AE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F794DE5-1C5D-4E65-81F8-F669DA147AE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F794DE5-1C5D-4E65-81F8-F669DA147AE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F794DE5-1C5D-4E65-81F8-F669DA147AE5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
